@@ -1,7 +1,10 @@
 <section class="form-page">
   <header>
     <div>
-      <a class="back" routerLink="/admin/veiculos">? Voltar para a lista</a>
+      <a class="back" routerLink="/admin/veiculos">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        Voltar para a lista
+      </a>
       <h1>{{ title }}</h1>
     </div>
     <button class="btn btn-primary" type="button" [disabled]="saving || uploading" (click)="save()">
@@ -17,11 +20,19 @@
     <div class="main-col">
       <section class="panel">
         <h2>Fotos do Veículo</h2>
-        <div class="photos">
+                <div class="photos">
           @for (foto of form.fotos; track foto; let i = $index) {
-            <div class="photo">
+            <div class="photo" [class.photo--cover]="isCover(i)">
               <img [src]="foto" [alt]="'Foto ' + (i + 1)" />
-              <button type="button" (click)="removePhoto(i)" aria-label="Remover foto">×</button>
+              @if (isCover(i)) {
+                <span class="cover-badge">Capa</span>
+              }
+              <div class="photo__actions">
+                @if (!isCover(i)) {
+                  <button type="button" class="cover-btn" (click)="setCoverPhoto(i)">Definir capa</button>
+                }
+                <button type="button" class="remove-btn" (click)="removePhoto(i)" aria-label="Remover foto">×</button>
+              </div>
             </div>
           }
           @if (form.fotos.length < 10) {
@@ -32,7 +43,7 @@
             </label>
           }
         </div>
-        <p class="help">Máximo 10 fotos. No modo demo as imagens ficam locais; com Firebase vão para o Storage.</p>
+        <p class="help">Máximo 10 fotos. A primeira foto (marcada como Capa) aparece nos cards do site. Clique em Definir capa para escolher.</p>
       </section>
 
       <section class="panel">
@@ -115,6 +126,7 @@
           <div class="form-field">
             <label>Quantidade de Portas</label>
             <select [(ngModel)]="form.portas" name="portas">
+              <option [ngValue]="0">0</option>
               <option [ngValue]="2">2</option>
               <option [ngValue]="3">3</option>
               <option [ngValue]="4">4</option>

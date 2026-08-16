@@ -40,11 +40,7 @@ export class VehicleService {
 
   featured(limit = 6): Observable<Vehicle[]> {
     return this.list({ status: 'disponivel' }).pipe(
-      map((items) => {
-        const highlighted = items.filter((v) => v.destaque);
-        const others = items.filter((v) => !v.destaque);
-        return [...highlighted, ...others].slice(0, limit);
-      })
+      map((items) => items.filter((v) => v.destaque === true).slice(0, limit))
     );
   }
 

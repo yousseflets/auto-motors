@@ -53,6 +53,22 @@ header p {
   margin-top: 1rem;
 }
 
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  border-color: #25d366;
+  gap: 0.5rem;
+}
+
+.btn-whatsapp:hover {
+  background: #1ebe57;
+  border-color: #1ebe57;
+}
+
+.btn-whatsapp svg {
+  flex-shrink: 0;
+}
+
 @media (max-width: 860px) {
   .layout {
     grid-template-columns: 1fr;

@@ -65,6 +65,23 @@
   gap: 1rem;
 }
 
+.login-link {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.login-link:hover,
+.login-link.active {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .phone {
   display: inline-flex;
   align-items: center;
@@ -132,7 +149,9 @@
     padding-bottom: 1.25rem;
   }
 
-  .header__actions--open .btn {
+  .header__actions--open .btn,
+  .header__actions--open .login-link {
     width: 100%;
+    text-align: center;
   }
 }

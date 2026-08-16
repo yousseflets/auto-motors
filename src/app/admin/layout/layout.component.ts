@@ -19,6 +19,13 @@ export class AdminLayoutComponent {
     this.sidebarOpen = !this.sidebarOpen;
   }
 
+  /** Ativo na lista e na edição, mas não em "Adicionar Veículo". */
+  isVeiculosListActive(): boolean {
+    const url = this.router.url.split('?')[0];
+    if (!url.startsWith('/admin/veiculos')) return false;
+    return url !== '/admin/veiculos/novo';
+  }
+
   async logout(): Promise<void> {
     await this.auth.logout();
     await this.router.navigateByUrl('/admin/login');

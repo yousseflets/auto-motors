@@ -1,6 +1,6 @@
 <section class="dash">
   <header>
-    <h1>Dashboard</h1>
+    <h1>Seja bem-vindo, {{ userName }}</h1>
     <a class="btn btn-primary" routerLink="/admin/veiculos/novo">Adicionar Veículo</a>
   </header>
 
@@ -20,6 +20,10 @@
     <article>
       <span>Valor em estoque</span>
       <strong>{{ valorEstoque | brl }}</strong>
+    </article>
+    <article>
+      <span>Valor vendido</span>
+      <strong>{{ valorVendido | brl }}</strong>
     </article>
   </div>
 

@@ -102,6 +102,17 @@ export class VeiculoFormComponent implements OnInit {
     this.form.fotos = this.form.fotos.filter((_, i) => i !== index);
   }
 
+  /** A primeira foto do array e a capa no site. */
+  setCoverPhoto(index: number): void {
+    if (index <= 0 || index >= this.form.fotos.length) return;
+    const selected = this.form.fotos[index];
+    this.form.fotos = [selected, ...this.form.fotos.filter((_, i) => i !== index)];
+  }
+
+  isCover(index: number): boolean {
+    return index === 0 && this.form.fotos.length > 0;
+  }
+
   async save(): Promise<void> {
     this.saving = true;
     this.error = '';

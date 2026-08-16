@@ -75,6 +75,11 @@ export const routes: Routes = [
             (m) => m.VeiculoFormComponent
           ),
       },
+      {
+        path: 'usuarios',
+        loadComponent: () =>
+          import('./admin/usuarios/usuarios.component').then((m) => m.UsuariosComponent),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

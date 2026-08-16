@@ -1,0 +1,116 @@
+<section class="users">
+  <header>
+    <div>
+      <h1>Usuários</h1>
+      <p>Crie acessos administrativos para a equipe</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <form class="panel form" (ngSubmit)="save()">
+      <h2>{{ formTitle }}</h2>
+
+      <div class="form-field">
+        <label for="name">Nome</label>
+        <input id="name" name="name" [(ngModel)]="form.name" required />
+      </div>
+      <div class="form-field">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" name="email" [(ngModel)]="form.email" required [readonly]="isEditing" />
+      </div>
+      <div class="form-field">
+        <label for="password">Senha{{ isEditing ? ' (somente na criação)' : '' }}</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="form.password"
+          [required]="!isEditing"
+          minlength="6"
+          [disabled]="isEditing"
+          [placeholder]="isEditing ? 'Use Esqueceu a senha no login' : ''"
+        />
+      </div>
+      <div class="form-field">
+        <label for="birthDate">Data de nascimento</label>
+        <input id="birthDate" type="date" name="birthDate" [(ngModel)]="form.birthDate" />
+      </div>
+      <div class="form-field" [class.invalid]="!!cpfError">
+        <label for="cpf">CPF</label>
+        <input
+          id="cpf"
+          name="cpf"
+          [ngModel]="form.cpf"
+          (ngModelChange)="onCpfInput($event)"
+          (blur)="onCpfBlur()"
+          maxlength="14"
+          placeholder="000.000.000-00"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+        @if (cpfError) {
+          <small class="field-error">{{ cpfError }}</small>
+        }
+      </div>
+
+      @if (error) {
+        <p class="error">{{ error }}</p>
+      }
+      @if (success) {
+        <p class="success">{{ success }}</p>
+      }
+
+      <button class="btn btn-primary" type="submit" [disabled]="saving">
+        {{ submitLabel }}
+      </button>
+
+      @if (isEditing) {
+        <button class="btn btn-outline-dark sync" type="button" (click)="cancelEdit()">
+          Cancelar edição
+        </button>
+      } @else {
+        <button class="btn btn-outline-dark sync" type="button" [disabled]="syncing" (click)="syncCurrent()">
+          {{ syncing ? 'Incluindo...' : 'Incluir usuário logado' }}
+        </button>
+      }
+    </form>
+
+    <div class="panel list">
+      <h2>Usuários cadastrados</h2>
+
+      @if (loading) {
+        <p class="state">Carregando...</p>
+      } @else if (!users.length) {
+        <p class="state">Nenhum usuário listado ainda.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Nascimento</th>
+                <th>CPF</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (u of users; track u.uid) {
+                <tr>
+                  <td>{{ u.name || '-' }}</td>
+                  <td>{{ u.email }}</td>
+                  <td>{{ u.birthDate || '-' }}</td>
+                  <td>{{ u.cpf || '-' }}</td>
+                  <td class="actions">
+                    <button type="button" (click)="edit(u)">Editar</button>
+                    <button type="button" class="danger" (click)="remove(u)">Excluir</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</section>

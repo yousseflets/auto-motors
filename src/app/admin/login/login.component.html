@@ -1,16 +1,32 @@
 <div class="login">
   <form class="panel" (ngSubmit)="submit()">
-    <div class="brand">
-      <span>AUTO</span>
-      <strong>PRIME</strong>
-      <span>ADMIN</span>
+    <div class="brand-row">
+      <div class="brand">
+        <span>AUTO</span>
+        <strong>PRIME</strong>
+        <span>ADMINISTRATIVO</span>
+      </div>
+      <a class="site-link" routerLink="/">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9s1.3-6.4 3.8-9z" />
+        </svg>
+        Ver site
+      </a>
     </div>
-    <h1>Acesso administrativo</h1>
-    <p class="hint">Gerencie o estoque da Auto Prime Motors</p>
+    <h1>{{ title }}</h1>
+    <p class="hint">{{ hint }}</p>
 
-    @if (demoMode) {
+    @if (demoMode && mode === 'login') {
       <div class="demo">
         Modo demo: use <code>admin&#64;autoprime.com.br</code> / <code>admin123</code>
+      </div>
+    }
+
+    @if (mode === 'register') {
+      <div class="form-field">
+        <label for="name">Nome</label>
+        <input id="name" name="name" [(ngModel)]="name" autocomplete="name" />
       </div>
     }
 
@@ -18,17 +34,61 @@
       <label for="email">E-mail</label>
       <input id="email" type="email" name="email" [(ngModel)]="email" required autocomplete="username" />
     </div>
-    <div class="form-field">
-      <label for="password">Senha</label>
-      <input id="password" type="password" name="password" [(ngModel)]="password" required autocomplete="current-password" />
-    </div>
+
+    @if (mode !== 'forgot') {
+      <div class="form-field">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          [autocomplete]="mode === 'register' ? 'new-password' : 'current-password'"
+        />
+      </div>
+    }
+
+    @if (mode === 'register') {
+      <div class="form-field">
+        <label for="confirmPassword">Confirmar senha</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          required
+          autocomplete="new-password"
+        />
+      </div>
+    }
 
     @if (error) {
       <p class="error">{{ error }}</p>
     }
+    @if (success) {
+      <p class="success">{{ success }}</p>
+    }
 
     <button class="btn btn-primary" type="submit" [disabled]="loading">
-      {{ loading ? 'Entrando...' : 'Entrar' }}
+      @if (loading) {
+        Aguarde...
+      } @else if (mode === 'login') {
+        Entrar
+      } @else if (mode === 'register') {
+        Registrar
+      } @else {
+        Enviar link
+      }
     </button>
+
+    <div class="links">
+      @if (mode === 'login') {
+        <button type="button" class="link" (click)="setMode('forgot')">Esqueceu a senha?</button>
+        <!-- <button type="button" class="link" (click)="setMode('register')">Registrar</button> -->
+      } @else {
+        <button type="button" class="link" (click)="setMode('login')">Voltar ao login</button>
+      }
+    </div>
   </form>
 </div>

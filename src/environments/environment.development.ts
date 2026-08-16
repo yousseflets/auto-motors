@@ -1,14 +1,13 @@
 export const environment = {
   production: false,
-  /** Defina como true após preencher as credenciais do Firebase */
-  firebaseEnabled: false,
+  firebaseEnabled: true,
   firebase: {
-    apiKey: 'YOUR_API_KEY',
-    authDomain: 'YOUR_PROJECT.firebaseapp.com',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_PROJECT.appspot.com',
-    messagingSenderId: 'YOUR_SENDER_ID',
-    appId: 'YOUR_APP_ID',
+    apiKey: 'AIzaSyD09fByAp5TUThfJVjQCSvmma-4YZo32V0',
+    authDomain: 'projeto-auto-motors.firebaseapp.com',
+    projectId: 'projeto-auto-motors',
+    storageBucket: 'projeto-auto-motors.firebasestorage.app',
+    messagingSenderId: '739889082428',
+    appId: '1:739889082428:web:d7c757efce079eaa375339',
   },
   site: {
     name: 'Auto Prime Motors',
