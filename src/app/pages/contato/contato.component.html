@@ -1,0 +1,42 @@
+<section class="contact container">
+  <header>
+    <h1>Contato</h1>
+    <p>Fale com nossa equipe e encontre o próximo carro da sua garagem.</p>
+  </header>
+
+  <div class="layout">
+    <form class="card" (ngSubmit)="submit()">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" [(ngModel)]="form.nome" required />
+        </div>
+        <div class="form-field">
+          <label for="telefone">Telefone</label>
+          <input id="telefone" name="telefone" [(ngModel)]="form.telefone" />
+        </div>
+        <div class="form-field full">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" name="email" [(ngModel)]="form.email" />
+        </div>
+        <div class="form-field full">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" [(ngModel)]="form.mensagem" required></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit">Enviar via WhatsApp</button>
+      @if (sent) {
+        <p class="ok">Abrimos o WhatsApp com sua mensagem.</p>
+      }
+    </form>
+
+    <aside class="info">
+      <h2>Auto Prime Motors</h2>
+      <p><strong>Telefone:</strong> {{ site.phone }}</p>
+      <p><strong>E-mail:</strong> {{ site.email }}</p>
+      <p><strong>Endereço:</strong> {{ site.address }}</p>
+      <p><strong>Horário:</strong> {{ site.hours }}</p>
+      <a class="btn btn-dark" [href]="whatsappHref()" target="_blank" rel="noopener">WhatsApp direto</a>
+    </aside>
+  </div>
+</section>

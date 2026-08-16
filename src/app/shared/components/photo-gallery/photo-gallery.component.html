@@ -1,0 +1,28 @@
+<div class="gallery">
+  <div class="gallery__main">
+    @if (photos.length) {
+      <img [src]="photos[active]" [alt]="'Foto ' + (active + 1)" />
+      @if (photos.length > 1) {
+        <button type="button" class="nav prev" (click)="prev()" aria-label="Anterior">‹</button>
+        <button type="button" class="nav next" (click)="next()" aria-label="Próxima">›</button>
+      }
+    } @else {
+      <div class="empty">Sem fotos</div>
+    }
+  </div>
+
+  @if (photos.length > 1) {
+    <div class="gallery__thumbs">
+      @for (photo of photos; track photo; let i = $index) {
+        <button
+          type="button"
+          class="thumb"
+          [class.active]="i === active"
+          (click)="select(i)"
+        >
+          <img [src]="photo" [alt]="'Miniatura ' + (i + 1)" />
+        </button>
+      }
+    </div>
+  }
+</div>

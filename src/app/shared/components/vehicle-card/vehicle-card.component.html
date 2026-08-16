@@ -1,0 +1,20 @@
+<a class="card" [routerLink]="['/veiculo', vehicle.id]">
+  <div class="card__media">
+    <span class="card__year">{{ vehicle.ano }}</span>
+    @if (vehicle.status === 'vendido') {
+      <span class="card__sold">Vendido</span>
+    }
+    <img [src]="vehicle.fotos[0] || 'https://placehold.co/600x400/1a1a1a/666?text=Sem+foto'" [alt]="vehicle.marca + ' ' + vehicle.modelo" loading="lazy" />
+  </div>
+  <div class="card__body">
+    <h3>{{ vehicle.marca }} {{ vehicle.modelo }} {{ vehicle.versao }}</h3>
+    <p class="card__meta">{{ vehicle.cambio }} · {{ vehicle.combustivel }}</p>
+    <div class="card__footer">
+      <div class="card__specs">
+        <span>{{ vehicle.km | km }}</span>
+        <span>{{ vehicle.cor }}</span>
+      </div>
+      <strong>{{ vehicle.preco | brl }}</strong>
+    </div>
+  </div>
+</a>

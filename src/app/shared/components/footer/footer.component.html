@@ -1,0 +1,33 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <div class="logo">
+        <span class="logo__auto">AUTO</span>
+        <span class="logo__prime">PRIME</span>
+        <span class="logo__motors">MOTORS</span>
+      </div>
+      <p>Veículos selecionados com qualidade e transparência.</p>
+    </div>
+
+    <div>
+      <h4>Navegação</h4>
+      <a routerLink="/">Home</a>
+      <a routerLink="/estoque">Estoque</a>
+      <a routerLink="/sobre">Sobre</a>
+      <a routerLink="/contato">Contato</a>
+    </div>
+
+    <div>
+      <h4>Contato</h4>
+      <p>{{ site.phone }}</p>
+      <p>{{ site.email }}</p>
+      <p>{{ site.address }}</p>
+      <p>{{ site.hours }}</p>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container">
+      © {{ year }} {{ site.name }}. Todos os direitos reservados.
+    </div>
+  </div>
+</footer>

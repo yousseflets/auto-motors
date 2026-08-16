@@ -1,0 +1,154 @@
+.page {
+  padding: 2rem 0 3rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.back:hover {
+  color: var(--color-ink);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.summary {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: calc(var(--header-h) + 1rem);
+}
+
+.summary h1 {
+  font-size: 1.8rem;
+  margin: 0.7rem 0 0.2rem;
+}
+
+.version {
+  color: var(--color-muted);
+  margin-bottom: 0.8rem;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-red);
+  margin-bottom: 1.2rem;
+}
+
+.quick {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.quick li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+
+.quick strong {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.wa {
+  width: 100%;
+}
+
+.details {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.details section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow-card);
+}
+
+.details h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.8rem;
+}
+
+.equip {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem 1rem;
+}
+
+.equip li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+}
+
+.equip li::before {
+  content: '?';
+  position: absolute;
+  left: 0;
+  color: var(--color-red);
+  font-weight: 700;
+}
+
+.extra {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+.state {
+  text-align: center;
+  padding: 3rem 0;
+  color: var(--color-muted);
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+  }
+
+  .equip,
+  .extra {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .equip,
+  .extra {
+    grid-template-columns: 1fr;
+  }
+}

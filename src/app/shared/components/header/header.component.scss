@@ -1,0 +1,138 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, #0d0d0d 0%, #151515 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  min-height: var(--header-h);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: var(--header-h);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.logo__auto,
+.logo__motors {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  color: #fff;
+}
+
+.logo__prime {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+  color: var(--color-red);
+  font-weight: 700;
+}
+
+.nav {
+  display: flex;
+  gap: 1.4rem;
+  margin-left: 1rem;
+}
+
+.nav a {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: #fff;
+  border-color: var(--color-red);
+}
+
+.header__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.phone svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-whatsapp);
+}
+
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  padding: 10px;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav,
+  .header__actions {
+    display: none;
+  }
+
+  .nav--open,
+  .header__actions--open {
+    display: flex;
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: #111;
+    padding: 1rem 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .nav--open {
+    top: var(--header-h);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .header__actions--open {
+    top: calc(var(--header-h) + 170px);
+    padding-bottom: 1.25rem;
+  }
+
+  .header__actions--open .btn {
+    width: 100%;
+  }
+}

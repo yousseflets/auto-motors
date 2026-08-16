@@ -1,0 +1,56 @@
+<section class="list">
+  <header>
+    <h1>Veículos</h1>
+    <a class="btn btn-primary" routerLink="/admin/veiculos/novo">Adicionar Veículo</a>
+  </header>
+
+  @if (loading) {
+    <p class="state">Carregando...</p>
+  } @else if (!vehicles.length) {
+    <p class="state">Nenhum veículo cadastrado.</p>
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Foto</th>
+            <th>Veículo</th>
+            <th>Ano</th>
+            <th>KM</th>
+            <th>Preço</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of vehicles; track v.id) {
+            <tr>
+              <td>
+                <img class="thumb" [src]="v.fotos[0] || 'https://placehold.co/80x50/333/666?text=-'" [alt]="v.modelo" />
+              </td>
+              <td>
+                <strong>{{ v.marca }} {{ v.modelo }}</strong>
+                <small>{{ v.versao }}</small>
+              </td>
+              <td>{{ v.ano }}</td>
+              <td>{{ v.km | km }}</td>
+              <td>{{ v.preco | brl }}</td>
+              <td>
+                <span class="badge" [class.badge-available]="v.status === 'disponivel'" [class.badge-sold]="v.status === 'vendido'">
+                  {{ v.status === 'disponivel' ? 'Disponível' : 'Vendido' }}
+                </span>
+              </td>
+              <td class="actions">
+                <a [routerLink]="['/admin/veiculos', v.id]">Editar</a>
+                <button type="button" (click)="toggleStatus(v)">
+                  {{ v.status === 'disponivel' ? 'Marcar vendido' : 'Marcar disponível' }}
+                </button>
+                <button type="button" class="danger" (click)="remove(v)">Excluir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

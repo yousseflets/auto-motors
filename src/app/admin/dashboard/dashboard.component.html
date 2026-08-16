@@ -1,0 +1,58 @@
+<section class="dash">
+  <header>
+    <h1>Dashboard</h1>
+    <a class="btn btn-primary" routerLink="/admin/veiculos/novo">Adicionar Veículo</a>
+  </header>
+
+  <div class="cards">
+    <article>
+      <span>Total</span>
+      <strong>{{ vehicles.length }}</strong>
+    </article>
+    <article>
+      <span>Disponíveis</span>
+      <strong>{{ disponiveis }}</strong>
+    </article>
+    <article>
+      <span>Vendidos</span>
+      <strong>{{ vendidos }}</strong>
+    </article>
+    <article>
+      <span>Valor em estoque</span>
+      <strong>{{ valorEstoque | brl }}</strong>
+    </article>
+  </div>
+
+  <div class="panel">
+    <div class="panel__head">
+      <h2>Últimos veículos</h2>
+      <a routerLink="/admin/veiculos">Ver todos</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Veículo</th>
+            <th>Ano</th>
+            <th>Preço</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of vehicles.slice(0, 5); track v.id) {
+            <tr>
+              <td>{{ v.marca }} {{ v.modelo }}</td>
+              <td>{{ v.ano }}</td>
+              <td>{{ v.preco | brl }}</td>
+              <td>
+                <span class="badge" [class.badge-available]="v.status === 'disponivel'" [class.badge-sold]="v.status === 'vendido'">
+                  {{ v.status === 'disponivel' ? 'Disponível' : 'Vendido' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

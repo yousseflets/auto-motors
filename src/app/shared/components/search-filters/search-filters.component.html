@@ -1,0 +1,83 @@
+<form class="filters" [class.filters--elevated]="elevated" (ngSubmit)="submit()">
+  <label>
+    <span>Marca</span>
+    <select [(ngModel)]="filters.marca" name="marca">
+      <option value="">Todas</option>
+      @for (m of marcas; track m) {
+        <option [value]="m">{{ m }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Modelo</span>
+    <select [(ngModel)]="filters.modelo" name="modelo">
+      <option value="">Todos</option>
+      @for (m of modelos; track m) {
+        <option [value]="m">{{ m }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Ano de</span>
+    <select [(ngModel)]="filters.anoDe" name="anoDe">
+      <option [ngValue]="null">—</option>
+      @for (y of years; track y) {
+        <option [ngValue]="y">{{ y }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Ano até</span>
+    <select [(ngModel)]="filters.anoAte" name="anoAte">
+      <option [ngValue]="null">—</option>
+      @for (y of years; track y) {
+        <option [ngValue]="y">{{ y }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>Preço até</span>
+    <select [(ngModel)]="filters.precoAte" name="precoAte">
+      <option [ngValue]="null">Qualquer</option>
+      <option [ngValue]="80000">R$ 80.000</option>
+      <option [ngValue]="100000">R$ 100.000</option>
+      <option [ngValue]="130000">R$ 130.000</option>
+      <option [ngValue]="160000">R$ 160.000</option>
+      <option [ngValue]="200000">R$ 200.000</option>
+    </select>
+  </label>
+
+  <label>
+    <span>Cor</span>
+    <select [(ngModel)]="filters.cor" name="cor">
+      <option value="">Todas</option>
+      @for (c of cores; track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    <span>KM até</span>
+    <select [(ngModel)]="filters.kmAte" name="kmAte">
+      <option [ngValue]="null">Qualquer</option>
+      <option [ngValue]="20000">20.000</option>
+      <option [ngValue]="40000">40.000</option>
+      <option [ngValue]="60000">60.000</option>
+      <option [ngValue]="80000">80.000</option>
+      <option [ngValue]="100000">100.000</option>
+    </select>
+  </label>
+
+  <div class="filters__actions">
+    <button class="btn btn-dark" type="submit">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      Buscar
+    </button>
+    <button class="btn-clear" type="button" (click)="clear()">Limpar</button>
+  </div>
+</form>

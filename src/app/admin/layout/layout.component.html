@@ -1,0 +1,27 @@
+<div class="admin" [class.sidebar-open]="sidebarOpen">
+  <aside class="sidebar">
+    <div class="brand">
+      <span>AUTO</span>
+      <strong>PRIME</strong>
+      <span>ADMIN</span>
+    </div>
+
+    <nav>
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="sidebarOpen = false">Dashboard</a>
+      <a routerLink="/admin/veiculos" routerLinkActive="active" (click)="sidebarOpen = false">Veículos</a>
+      <a routerLink="/admin/veiculos/novo" routerLinkActive="active" (click)="sidebarOpen = false">Adicionar Veículo</a>
+    </nav>
+
+    <button class="logout" type="button" (click)="logout()">Sair</button>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu" type="button" (click)="toggleSidebar()" aria-label="Menu">?</button>
+      <a routerLink="/" target="_blank" rel="noopener">Ver site</a>
+    </header>
+    <div class="content">
+      <router-outlet />
+    </div>
+  </div>
+</div>

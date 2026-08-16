@@ -1,0 +1,70 @@
+<section class="page container">
+  @if (loading) {
+    <p class="state">Carregando veículo...</p>
+  } @else if (notFound || !vehicle) {
+    <div class="state">
+      <p>Veículo não encontrado.</p>
+      <a class="btn btn-primary" routerLink="/estoque">Voltar ao estoque</a>
+    </div>
+  } @else {
+    <a class="back" routerLink="/estoque">? Voltar ao estoque</a>
+
+    <div class="layout">
+      <div>
+        <app-photo-gallery [photos]="vehicle.fotos" />
+      </div>
+
+      <aside class="summary">
+        <span class="badge" [class.badge-available]="vehicle.status === 'disponivel'" [class.badge-sold]="vehicle.status === 'vendido'">
+          {{ vehicle.status === 'disponivel' ? 'Disponível' : 'Vendido' }}
+        </span>
+        <h1>{{ vehicle.marca }} {{ vehicle.modelo }}</h1>
+        <p class="version">{{ vehicle.versao }} · {{ vehicle.ano }}</p>
+        <p class="price">{{ vehicle.preco | brl }}</p>
+
+        <ul class="quick">
+          <li><strong>KM</strong><span>{{ vehicle.km | km }}</span></li>
+          <li><strong>Cor</strong><span>{{ vehicle.cor }}</span></li>
+          <li><strong>Combustível</strong><span>{{ vehicle.combustivel }}</span></li>
+          <li><strong>Câmbio</strong><span>{{ vehicle.cambio }}</span></li>
+        </ul>
+
+        @if (vehicle.status === 'disponivel') {
+          <a class="btn btn-primary wa" [href]="whatsappHref()" target="_blank" rel="noopener">
+            Falar no WhatsApp
+          </a>
+        }
+      </aside>
+    </div>
+
+    <div class="details">
+      <section>
+        <h2>Descrição</h2>
+        <p>{{ vehicle.descricao || 'Sem descrição cadastrada.' }}</p>
+      </section>
+
+      <section>
+        <h2>Detalhamento / Equipamentos</h2>
+        @if (vehicle.equipamentos.length) {
+          <ul class="equip">
+            @for (item of vehicle.equipamentos; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        } @else {
+          <p>Nenhum equipamento informado.</p>
+        }
+      </section>
+
+      <section>
+        <h2>Informações adicionais</h2>
+        <ul class="extra">
+          <li><strong>Portas:</strong> {{ vehicle.portas }}</li>
+          <li><strong>Final da placa:</strong> {{ vehicle.finalPlaca || '—' }}</li>
+          <li><strong>IPVA pago:</strong> {{ vehicle.ipvaPago ? 'Sim' : 'Não' }}</li>
+          <li><strong>Licenciado:</strong> {{ vehicle.licenciado ? 'Sim' : 'Não' }}</li>
+        </ul>
+      </section>
+    </div>
+  }
+</section>

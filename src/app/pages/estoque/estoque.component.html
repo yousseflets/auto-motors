@@ -1,0 +1,25 @@
+<section class="page">
+  <div class="container">
+    <header class="page__header">
+      <h1>Estoque</h1>
+      <p>Encontre o veículo ideal com nossos filtros avançados</p>
+    </header>
+
+    <app-search-filters [elevated]="true" [initial]="filters" (search)="onSearch($event)" />
+
+    <div class="results">
+      @if (loading) {
+        <p class="state">Carregando estoque...</p>
+      } @else if (!vehicles.length) {
+        <p class="state">Nenhum veículo encontrado com esses filtros.</p>
+      } @else {
+        <p class="count">{{ vehicles.length }} veículo(s) encontrado(s)</p>
+        <div class="grid">
+          @for (vehicle of vehicles; track vehicle.id) {
+            <app-vehicle-card [vehicle]="vehicle" />
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

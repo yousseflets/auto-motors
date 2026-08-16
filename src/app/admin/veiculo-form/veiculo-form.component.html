@@ -1,0 +1,179 @@
+<section class="form-page">
+  <header>
+    <div>
+      <a class="back" routerLink="/admin/veiculos">? Voltar para a lista</a>
+      <h1>{{ title }}</h1>
+    </div>
+    <button class="btn btn-primary" type="button" [disabled]="saving || uploading" (click)="save()">
+      {{ saving ? 'Salvando...' : 'Salvar Alterações' }}
+    </button>
+  </header>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <div class="layout">
+    <div class="main-col">
+      <section class="panel">
+        <h2>Fotos do Veículo</h2>
+        <div class="photos">
+          @for (foto of form.fotos; track foto; let i = $index) {
+            <div class="photo">
+              <img [src]="foto" [alt]="'Foto ' + (i + 1)" />
+              <button type="button" (click)="removePhoto(i)" aria-label="Remover foto">×</button>
+            </div>
+          }
+          @if (form.fotos.length < 10) {
+            <label class="add-photo">
+              <input type="file" accept="image/*" multiple hidden (change)="onFilesSelected($event)" />
+              <span>+</span>
+              <small>{{ uploading ? 'Enviando...' : 'Adicionar fotos' }}</small>
+            </label>
+          }
+        </div>
+        <p class="help">Máximo 10 fotos. No modo demo as imagens ficam locais; com Firebase vão para o Storage.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Informações básicas</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Marca</label>
+            <input [(ngModel)]="form.marca" name="marca" required />
+          </div>
+          <div class="form-field">
+            <label>Modelo</label>
+            <input [(ngModel)]="form.modelo" name="modelo" required />
+          </div>
+          <div class="form-field">
+            <label>Versão</label>
+            <input [(ngModel)]="form.versao" name="versao" />
+          </div>
+          <div class="form-field">
+            <label>Ano</label>
+            <input type="number" [(ngModel)]="form.ano" name="ano" />
+          </div>
+          <div class="form-field">
+            <label>KM</label>
+            <input type="number" [(ngModel)]="form.km" name="km" />
+          </div>
+          <div class="form-field">
+            <label>Cor</label>
+            <input [(ngModel)]="form.cor" name="cor" />
+          </div>
+          <div class="form-field">
+            <label>Combustível</label>
+            <select [(ngModel)]="form.combustivel" name="combustivel">
+              @for (f of fuels; track f) {
+                <option [value]="f">{{ f }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Câmbio</label>
+            <select [(ngModel)]="form.cambio" name="cambio">
+              @for (c of transmissions; track c) {
+                <option [value]="c">{{ c }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Preço</label>
+            <input type="number" [(ngModel)]="form.preco" name="preco" />
+          </div>
+          <div class="form-field">
+            <label>Status</label>
+            <select [(ngModel)]="form.status" name="status">
+              @for (s of statuses; track s) {
+                <option [value]="s">{{ s === 'disponivel' ? 'Disponível' : 'Vendido' }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Descrição</label>
+            <textarea [(ngModel)]="form.descricao" name="descricao"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Detalhamento do Veículo</h2>
+        <div class="equip-grid">
+          @for (item of equipmentOptions; track item) {
+            <label class="check">
+              <input type="checkbox" [checked]="hasEquipment(item)" (change)="toggleEquipment(item)" />
+              <span>{{ item }}</span>
+            </label>
+          }
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Informações adicionais</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Quantidade de Portas</label>
+            <select [(ngModel)]="form.portas" name="portas">
+              <option [ngValue]="2">2</option>
+              <option [ngValue]="3">3</option>
+              <option [ngValue]="4">4</option>
+              <option [ngValue]="5">5</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Final da Placa</label>
+            <input [(ngModel)]="form.finalPlaca" name="finalPlaca" maxlength="1" />
+          </div>
+          <div class="form-field">
+            <label>IPVA Pago</label>
+            <select [(ngModel)]="form.ipvaPago" name="ipvaPago">
+              <option [ngValue]="true">Sim</option>
+              <option [ngValue]="false">Não</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Licenciado</label>
+            <select [(ngModel)]="form.licenciado" name="licenciado">
+              <option [ngValue]="true">Sim</option>
+              <option [ngValue]="false">Não</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Destaque na Home</label>
+            <select [(ngModel)]="form.destaque" name="destaque">
+              <option [ngValue]="true">Sim</option>
+              <option [ngValue]="false">Não</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="preview panel">
+      <h2>Pré-visualização</h2>
+      <div class="card">
+        <div class="card__media">
+          <span class="year">{{ form.ano || '—' }}</span>
+          <img
+            [src]="form.fotos[0] || 'https://placehold.co/600x400/222/666?text=Foto'"
+            [alt]="form.modelo || 'Prévia'"
+          />
+        </div>
+        <div class="card__body">
+          <h3>{{ form.marca || 'Marca' }} {{ form.modelo || 'Modelo' }} {{ form.versao }}</h3>
+          <p>{{ form.cambio }} · {{ form.combustivel }}</p>
+          <div class="card__footer">
+            <span>{{ form.km | km }} · {{ form.cor || 'Cor' }}</span>
+            <strong>{{ form.preco | brl }}</strong>
+          </div>
+        </div>
+      </div>
+      @if (id) {
+        <a class="btn btn-outline preview-link" [routerLink]="['/veiculo', id]" target="_blank">
+          Ver detalhes do veículo
+        </a>
+      }
+    </aside>
+  </div>
+</section>

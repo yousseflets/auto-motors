@@ -1,0 +1,42 @@
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <p class="hero__brand">AUTO PRIME MOTORS</p>
+    <h1>
+      Encontre o carro perfeito<br />
+      <span>para você</span>
+    </h1>
+    <p class="hero__lead">
+      Veículos selecionados, com procedência verificada e condições especiais.
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn-primary" routerLink="/estoque">Ver Estoque</a>
+      <a class="btn btn-outline" routerLink="/contato">Fale Conosco</a>
+    </div>
+  </div>
+</section>
+
+<div class="container filters-wrap">
+  <app-search-filters [elevated]="true" (search)="onSearch($event)" />
+</div>
+
+<section class="featured container">
+  <h2 class="section-title">Estoque em Destaque</h2>
+  <p class="section-subtitle">Seleção especial dos nossos melhores veículos</p>
+
+  @if (loading) {
+    <p class="state">Carregando veículos...</p>
+  } @else if (!featured.length) {
+    <p class="state">Nenhum veículo em destaque no momento.</p>
+  } @else {
+    <div class="grid">
+      @for (vehicle of featured; track vehicle.id) {
+        <app-vehicle-card [vehicle]="vehicle" />
+      }
+    </div>
+  }
+
+  <div class="featured__more">
+    <a class="btn btn-outline-dark" routerLink="/estoque">Ver estoque completo</a>
+  </div>
+</section>

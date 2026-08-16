@@ -1,0 +1,88 @@
+.list header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.list h1 {
+  font-size: 1.6rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: middle;
+}
+
+th {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.thumb {
+  width: 72px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+td strong {
+  display: block;
+}
+
+td small {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.actions a,
+.actions button {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.actions .danger {
+  border-color: rgba(198, 40, 40, 0.5);
+  color: #ef9a9a;
+}
+
+.state {
+  color: rgba(255, 255, 255, 0.55);
+  padding: 2rem 0;
+}
+
+@media (max-width: 700px) {
+  .list header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
